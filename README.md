@@ -5,17 +5,18 @@ Currently tracked version is version 2.1.0
 
 ## Build
 
-The build scripts clone the pinned Basis Universal source revision when it is missing, then write the native archive to the canonical platform directory.
+`build.py` clones the pinned Basis Universal source revision when it is missing, builds the shared and static libraries with CMake, and writes the native outputs to the canonical platform directory (`<os>_<arch>/`).
 
 ```bash
-# Windows shared
-./build.bat
-# Windows static
-./build_static.bat
-# Linux/Darwin shared
-./build.sh
-# Linux/Darwin static
-./build_static.sh
+# Build both shared and static libraries for the host platform
+python3 build.py
+
+# Build only shared or only static
+python3 build.py --mode shared
+python3 build.py --mode static
+
+# Verify expected outputs exist without rebuilding
+python3 build.py --verify-only
 ```
 
 ## NOTE
